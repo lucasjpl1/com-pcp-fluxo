@@ -1,0 +1,44 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.claude/
+
+# One-off scripts and captures used while building the page (scraping,
+# screenshot checks, ad-hoc fixes) — not part of the app itself
+animate-flowchart.cjs
+check-ui.cjs
+clean-flowchart.cjs
+convert.mjs
+extract-elements.cjs
+extract-flow.cjs
+extracted-footer.html
+extracted-header.html
+find-bugs.cjs
+fix-bugs.cjs
+pagina-clone.html
+process_images.py
+scrape.mjs
+scraped.html
+test-console.cjs
+emergent-clone/

@@ -1,0 +1,230 @@
+@import './live.css';
+@import url('https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;700;900&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;600;800&family=Unbounded:wght@400;700;900&display=swap');
+
+:root {
+  /* Theme tokens — dark (default), palette: 212A31 / 2E3944 / 124E66 / 748D92 / D3D9D4.
+     "ink" is foreground text/border tint, "surface" is card/panel background
+     tint. Every rgba(255,255,255,X) / rgba(0,0,0,X) used across the app is
+     built from one of these two so a single attribute flip on <html>
+     re-themes the whole site. */
+  --page-bg: #212a31;
+  --ink-rgb: 211, 217, 212;
+  --surface-rgb: 46, 57, 68;
+  --scrim-rgb: 0, 0, 0;
+
+  /* Legacy aliases kept for existing references */
+  --bg-dark: var(--page-bg);
+  --bg-card: rgba(var(--surface-rgb), 0.7);
+  --bg-card-hover: rgba(var(--surface-rgb), 0.85);
+
+  /* Department Colors - Updated from Reference (theme-independent) */
+  --color-vendas: #00ff66;    /* Neon Green */
+  --color-ped: #00f0ff;       /* Neon Blue */
+  --color-pcp: #ff00ff;       /* Neon Pink */
+  --color-cliente: #ff6b00;   /* Neon Orange */
+  --color-expedicao: #b026ff; /* Neon Purple */
+  --color-note: #ffcc00;      /* Amber / Post-it */
+
+  /* Text Colors */
+  --text-main: rgb(var(--ink-rgb));
+  --text-muted: #748d92;
+
+  /* Fonts */
+  --font-display: 'Unbounded', sans-serif;
+  --font-heading: 'Cabinet Grotesk', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+[data-theme='light'] {
+  /* Light theme palette: 3D52A0 / 7091E6 / 8697C4 / ADBBDA / EDE8F5 */
+  --page-bg: #ede8f5;
+  --ink-rgb: 61, 82, 160;
+  --surface-rgb: 255, 255, 255;
+  --scrim-rgb: 30, 40, 70;
+  --text-muted: #8697c4;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--page-bg);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+.title-display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+/* Glassmorphism */
+.glass {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(var(--ink-rgb), 0.1);
+  border-radius: 16px;
+}
+
+.glass:hover {
+  background: var(--bg-card-hover);
+  border-color: rgba(var(--ink-rgb), 0.2);
+  box-shadow: 0 8px 32px 0 rgba(var(--scrim-rgb), 0.37);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--page-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--ink-rgb), 0.2);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--ink-rgb), 0.4);
+}
+
+/* Utilities */
+.font-300 { font-weight: 300; }
+.font-500 { font-weight: 500; }
+.font-700 { font-weight: 700; }
+.font-900 { font-weight: 900; }
+
+.max-w-5xl { max-width: 64rem; }
+.right-6 { right: 1.5rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mb-10 { margin-bottom: 2.5rem; }
+.text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+.mt-2\.5 { margin-top: 0.625rem; }
+.w-1\.5 { width: 0.375rem; }
+.p-14 { padding: 3.5rem; }
+.hover\:scale-105:hover { transform: scale(1.05); }
+
+/* Theme-aware overrides for the utility classes scraped from the original
+   (dark-only) site. Redefining them here — after the live.css import — wins
+   the cascade and makes them track --ink-rgb / --surface-rgb per theme
+   instead of staying hardcoded to white/black. */
+.text-white\/12 { color: rgba(var(--ink-rgb), 0.12); }
+.text-white\/20 { color: rgba(var(--ink-rgb), 0.20); }
+.text-white\/25 { color: rgba(var(--ink-rgb), 0.25); }
+/* /35, /40 and /45 carry real label text (kickers, IDs, hints, footnotes)
+   across the app, not just decoration — raised from their scraped values to
+   clear WCAG AA contrast (4.5:1) against the page/card backgrounds. /12, /20
+   and /25 stay as-is: they're only used for decorative separators and
+   oversized watermark text. The light theme needs a much higher opacity than
+   dark to hit the same contrast ratio — its ink-on-bg pair has less contrast
+   headroom at full opacity to begin with (see the [data-theme='light']
+   override below) — so these two can't share one value across themes. */
+.text-white\/35 { color: rgba(var(--ink-rgb), 0.60); }
+.text-white\/40 { color: rgba(var(--ink-rgb), 0.65); }
+.text-white\/45 { color: rgba(var(--ink-rgb), 0.70); }
+.text-white\/50 { color: rgba(var(--ink-rgb), 0.50); }
+.text-white\/55 { color: rgba(var(--ink-rgb), 0.55); }
+.text-white\/60 { color: rgba(var(--ink-rgb), 0.60); }
+.text-white\/70 { color: rgba(var(--ink-rgb), 0.70); }
+.text-white\/75 { color: rgba(var(--ink-rgb), 0.75); }
+.text-white\/80 { color: rgba(var(--ink-rgb), 0.80); }
+.text-white\/85 { color: rgba(var(--ink-rgb), 0.85); }
+.text-white { color: rgb(var(--ink-rgb)); }
+.bg-white { background-color: rgb(var(--ink-rgb)); }
+
+.border-white\/5 { border-color: rgba(var(--ink-rgb), 0.05); }
+.border-white\/10 { border-color: rgba(var(--ink-rgb), 0.10); }
+.border-white\/15 { border-color: rgba(var(--ink-rgb), 0.15); }
+.border-white\/40 { border-color: rgba(var(--ink-rgb), 0.40); }
+.border-white\/50 { border-color: rgba(var(--ink-rgb), 0.50); }
+
+.bg-white\/5 { background-color: rgba(var(--ink-rgb), 0.05); }
+.bg-white\/10 { background-color: rgba(var(--ink-rgb), 0.10); }
+.bg-white\/30 { background-color: rgba(var(--ink-rgb), 0.30); }
+
+.bg-black\/40 { background-color: rgba(var(--surface-rgb), 0.6); }
+.bg-black\/60 { background-color: rgba(var(--surface-rgb), 0.75); }
+
+.selection\:bg-white\/30::selection { background-color: rgba(var(--ink-rgb), 0.3); }
+.selection\:text-white::selection { color: rgb(var(--ink-rgb)); }
+
+.text-vendas { color: var(--color-vendas); }
+.text-ped { color: var(--color-ped); }
+.text-pcp { color: var(--color-pcp); }
+.text-cliente { color: var(--color-cliente); }
+.text-expedicao { color: var(--color-expedicao); }
+
+.border-vendas { border-color: var(--color-vendas) !important; box-shadow: 0 0 10px rgba(0, 255, 136, 0.2); }
+.border-ped { border-color: var(--color-ped) !important; box-shadow: 0 0 10px rgba(0, 229, 255, 0.2); }
+.border-pcp { border-color: var(--color-pcp) !important; box-shadow: 0 0 10px rgba(255, 0, 127, 0.2); }
+.border-cliente { border-color: var(--color-cliente) !important; box-shadow: 0 0 10px rgba(255, 153, 0, 0.2); }
+.border-expedicao { border-color: var(--color-expedicao) !important; box-shadow: 0 0 10px rgba(176, 0, 255, 0.2); }
+
+.btn {
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: transparent;
+  color: white;
+  font-family: var(--font-body);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.btn:hover {
+  background: rgba(255,255,255,0.1);
+}
+.btn.active {
+  background: white;
+  color: black;
+}
+
+/* Ambient glow blobs (Journey sector/node cards) — the neon-colored blur that
+   reads as a moody accent glow on the near-black dark theme reads as a
+   blown-out color blob on the light theme's white cards, so it gets toned
+   down specifically there. */
+[data-theme='light'] .opacity-30 { opacity: 0.12; }
+[data-theme='light'] .group:hover .group-hover\:opacity-70 { opacity: 0.32; }
+[data-theme='light'] .group:hover .group-hover\:opacity-60 { opacity: 0.28; }
+
+/* Same WCAG AA target as the dark-theme values above (see the .text-white/35
+   etc. block), but the light theme's ink-on-bg pair has much less contrast
+   headroom at a given opacity, so it needs noticeably higher values to land
+   at the same ~4.5-5:1 ratio. */
+[data-theme='light'] .text-white\/35 { color: rgba(var(--ink-rgb), 0.88); }
+[data-theme='light'] .text-white\/40 { color: rgba(var(--ink-rgb), 0.91); }
+[data-theme='light'] .text-white\/45 { color: rgba(var(--ink-rgb), 0.94); }
+
+/* Language transition — applied to text containers that change on lang switch */
+.lang-fade {
+  transition: opacity 0.25s ease;
+}
+.lang-fade.switching {
+  opacity: 0;
+}
+
+/* Noise texture overlay */
+.noise {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px;
+}
